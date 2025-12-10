@@ -1,11 +1,12 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion Integer.parseInt(project.ANDROID_BUILD_SDK_VERSION)
+    namespace 'com.github.gcacace.signaturepad.example'
+    compileSdkVersion 34
 
-  defaultConfig {
-        minSdkVersion 14
-        targetSdkVersion Integer.parseInt(project.ANDROID_BUILD_TARGET_SDK_VERSION)
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 34
         versionName project.VERSION_NAME
         versionCode Integer.parseInt(project.VERSION_CODE)
     }
@@ -21,5 +22,5 @@ android {
 
 dependencies {
     implementation project(":signature-pad")
-    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
 }

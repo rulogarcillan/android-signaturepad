@@ -1,19 +1,22 @@
 buildscript {
+    ext.kotlin_version = '1.9.0'
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.6.1'
-        classpath 'com.github.dcendents:android-maven-gradle-plugin:1.5'
+        classpath 'com.android.tools.build:gradle:8.1.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Removing android-maven-gradle-plugin as it's likely incompatible and old
     }
 }
 
-plugins {
-    id 'com.jfrog.bintray' version '1.8.4'
-    id 'maven-publish'
-}
+// Bintray is deprecated/shutdown, removing it to avoid build errors
+// plugins {
+//     id 'com.jfrog.bintray' version '1.8.4'
+//     id 'maven-publish'
+// }
 
 allprojects {
     version = VERSION_NAME
@@ -21,6 +24,6 @@ allprojects {
 
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 }
